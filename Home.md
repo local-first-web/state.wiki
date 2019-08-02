@@ -1,4 +1,4 @@
-<img src='logo.svg' width=500 alt=''>
+<img src='/logo.svg' width=500 alt=''>
 
 # Wiki
 
