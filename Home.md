@@ -1,6 +1,10 @@
-
 <img src='logo.svg' width=500 alt=''>
+
 # Wiki
 
-> See also: [Project: Proof of concept 1](http://github.com/HerbCaudill/cevitxe/projects/1) | [Offline data framework specification](http://github.com/DevResults/factbook/blob/master/specs/offline.md)
+- [[Journal]]
+
+## See also: 
+-  [Project: Proof of concept 1](http://github.com/HerbCaudill/cevitxe/projects/1) 
+- [Offline data framework specification](http://github.com/DevResults/factbook/blob/master/specs/offline.md)
 
