@@ -1,4 +1,4 @@
-<img src='/logo.svg' width=500 alt=''>
+<img src='https://github.com/HerbCaudill/cevitxe/raw/master/logo.svg?sanitize=true' width=500 alt=''>
 
 # Wiki
 
