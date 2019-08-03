@@ -14,7 +14,7 @@
 - [ ] Show-and-tell
 - [ ] More test coverage for connections etc.
 
-!()[https://github.com/HerbCaudill/cevitxe/raw/master/images/demo.gif]
+![](https://github.com/HerbCaudill/cevitxe/raw/master/images/demo.gif)
 
 ### Week 6
 
@@ -39,10 +39,10 @@
 - [x] Added chat sample to examples
 - [x] Created Cevitxe class, merged in createStore/joinSTore
 
-| `yarn start:grid`                             | `yarn start:todo`                              | `yarn start:chat`                             |
-| --------------------------------------------- | ---------------------------------------------- | --------------------------------------------- |
-| A simple table editor                         | An implementation of TodoMVC                   | A chat channel                                |
-| <img src='images/screen.grid.png' width=600/> | <img src='images/screen.todo.png'  width=600/> | <img src='images/screen.grid.png' width=600/> |
+| `yarn start:grid`                                                                               | `yarn start:todo`                                                                                | `yarn start:chat`                                                                               |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| A simple table editor                                                                           | An implementation of TodoMVC                                                                     | A chat channel                                                                                  |
+| <img src='https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.grid.png' width=600/> | <img src='https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.todo.png'  width=600/> | <img src='https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.grid.png' width=600/> |
 
 ### Week 3
 
