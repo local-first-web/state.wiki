@@ -1,5 +1,3 @@
-## Journal
-
 ### Week 8
 
 #### July 29 - August 2; Herb 40%, Diego 50%
