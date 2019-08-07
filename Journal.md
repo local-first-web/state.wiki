@@ -1,9 +1,26 @@
+To do: 
+
+- [ ] Deployment
+   - [ ] Test over the public internet using signal-server on Heroku
+   - [ ] Set up Semaphore CI or Heroku pipelines
+   - [ ] Get our own version of the forked buildpack - either put up our own, or include it in source
+
+
+### Week 9
+#### August 5 - 9
+
+- [ ] Added beautiful integration tests to the grid using Cypress
+- [ ] Created some performance benchmarks https://github.com/herbcaudill/automerge-benchmark . 
+- [ ] Found a bug in Automerge that was causing inserts to fail on large datasets & fixed it http://github.com/automerge/automerge/pull/203
+- [ ] 
+
 ### Week 8
 
 #### July 29 - August 2; Herb 40%, Diego 50%
 
 - [ ] More test coverage for connections etc.
 - [ ] Smooth out grid UI (multiple selections, deleting rows, enter/tab behavior, etc.)
+- [x] Moved the documentId persistence to the URL (instead of local storage); toolbar just uses garden-variety hyperlinks to switch to a new documentId.  
 
 ### Week 7
 
@@ -18,9 +35,13 @@
 
 #### July 15-19; Herb, Diego
 
-- [ ] Use friendly document IDs (e.g. zealous-meerkat)
-- [ ] Add document ID selection to toolbar
-- [ ] Created `signal-server` and `signal-client`; no more WebRTC
+- [x] Use friendly document IDs (e.g. zealous-meerkat)
+- [x] Add document ID selection to toolbar
+- [x] Got rid of `signal-hub` and `webrtc-swarm`. Took `discovery-cloud-server` and `discovery-cloud-client` as a starting point and created `signal-server` and `signal-client`. So all communication now takes place via web socket connections piped through the signal server. 
+
+#### Notes
+
+- [ ] The swarm idea is still good, and eventually we'll want to steal that functionality from one of the DAT project implementations and add it to `signal-server`; that way if a large number of people want to connect to a single document, you don't have to create C(2, N) two-way connections; you can just have each peer connect to a few "nearby" peers, and relay any changes across the swarm. 
 
 ### Week 5
 
