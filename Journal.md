@@ -1,71 +1,184 @@
-To do: 
+> 📆 Last updated **August 9** (week 9 of 16)
 
-- [ ] Deployment
-   - [ ] Test over the public internet using signal-server on Heroku
-   - [ ] Set up Semaphore CI or Heroku pipelines
-   - [ ] Get our own version of the forked buildpack - either put up our own, or include it in source
+## Overview
 
+#### PoC 1 Deliverables
 
-### Week 9
-#### August 5 - 9
+These are the original [deliverables] listed in the offline data framework specification:
 
-- [ ] Added beautiful integration tests to the grid using Cypress
-- [ ] Created some performance benchmarks https://github.com/herbcaudill/automerge-benchmark . 
-- [ ] Found a bug in Automerge that was causing inserts to fail on large datasets & fixed it http://github.com/automerge/automerge/pull/203
-- [ ] 
+- [x] An open-source offline data framework, providing data replication with a plugin architecture
+      for storage and network communication with other clients¹
 
-### Week 8
+- [ ] Storage plugins for SQLite, IndexedDB, and MongoDB.²
 
-#### July 29 - August 2; Herb 40%, Diego 50%
+  - [ ] SQLite
+  - [x] IndexedDB
+  - [ ] MongoDB
 
-- [ ] More test coverage for connections etc.
-- [ ] Smooth out grid UI (multiple selections, deleting rows, enter/tab behavior, etc.)
-- [x] Moved the documentId persistence to the URL (instead of local storage); toolbar just uses garden-variety hyperlinks to switch to a new documentId.  
+- [x] Network plugins for WebSockets (required) and WebRTC (time permitting)³
 
-### Week 7
-
-#### July 22-26 Herb 40%, Diego 80%
-
-- [ ] Show-and-tell
-- [ ] More test coverage for connections etc.
-
-![](https://github.com/HerbCaudill/cevitxe/raw/master/images/demo.gif)
-
-### Week 6
-
-#### July 15-19; Herb, Diego
-
-- [x] Use friendly document IDs (e.g. zealous-meerkat)
-- [x] Add document ID selection to toolbar
-- [x] Got rid of `signal-hub` and `webrtc-swarm`. Took `discovery-cloud-server` and `discovery-cloud-client` as a starting point and created `signal-server` and `signal-client`. So all communication now takes place via web socket connections piped through the signal server. 
+- [ ] A toy demo app demonstrating the framework's capabilities using a large, editable dataset⁴
+  - [x] toy demo app (grid app)
+  - [ ] 100,000-row dataset
 
 #### Notes
 
-- [ ] The swarm idea is still good, and eventually we'll want to steal that functionality from one of the DAT project implementations and add it to `signal-server`; that way if a large number of people want to connect to a single document, you don't have to create C(2, N) two-way connections; you can just have each peer connect to a few "nearby" peers, and relay any changes across the swarm. 
+¹ This repo ([Cevitxe]) is the offline data framework.
 
-### Week 5
+² We're using the existing [random-access-storage] plugin interface for persistent storage, which
+has implementations for LocalStorage, IndexedDb, and file system, among others. We still need to
+create implementations for SQLite and MongoDB.
 
-#### July 8-12; Herb 40%, Brent
+³ We've found that WebRTC is too shaky to rely on, so our current networking approach for
+peer-to-peer connections involves piping two WebSocket connections through a [signal server]. Of
+course, this isn't, strictly speaking, a peer-to-peer connection; but it's close enough for all
+practical purposes. A WebRTC connection requires a signaling server anyway to set up the
+connections, so it doesn't change the overall requirements much.
 
-- [x] Create readme
+So rather than make networking pluggable, we've decided that a more robust approach in the long term
+is to use a "progressive enhancement" strategy for networking: Support multiple technologies
+simultaneously, and use the one that has the best stability/lowest latency/highest bandwidth between
+any two given clients. For now, we'll stick with piped WebSockets, since it's a mature and stable
+technology and it's working well for us. In the future, we can add true peer-to-peer support as an
+optimization for client pairs that support it.
+
+⁴ This is the [grid example app]. So far we've been able to load a 10,000-row dataset with 10
+columns with decent performance. Our current objective (see [Week 10 goals](#Week-10-goals) below)
+is to get it working with a similar dataset with 100,000 rows, which is the order of magnitude that
+Excel and Google Sheets are able to handle without choking.
+
+![](./img/grid-20190809.gif)
+
+[deliverables]:
+  https://github.com/devresults/factbook/blob/master/specs/offline.md#deliverables-proof-of-concept
+[offline data framework specification]:
+  https://github.com/devresults/factbook/blob/master/specs/offline.md
+[random-access-storage]: https://github.com/random-access-storage
+[grid example app]: (http://github.com/DevResults/cevitxe/tree/master/packages/examples/grid)
+[signal server]: http://github.com/DevResults/cevitxe/tree/master/packages/signal-server
+[cevitxe]: http://github.com/DevResults/cevitxe/
+
+### Current focus: Performance with large datasets
+
+Cevitxe currently uses a single Automerge document that holds the application's entire state. This
+approach has the advantage of simplicity, and in our experiments it works fine with datasets up to
+about 100K individual elements (e.g. 10K items with 10 properties each).
+
+However, the record-keeping that Automerge does in order to guarantee conflict-free replication
+comes at a cost both in storage requirements and runtime performance. Our stress tests show that
+insert time grows linearly as a dataset grows (much like you would see with inserts into an indexed
+SQL table).
+
+![](./img/benchmark-insert-vs-size.jpg)
+
+To be clear, the limitation here has to do with individual Automerge documents specifically, and not
+JavaScript or the browser in general. The grid component we're using ([ag-Grid]) performs just fine
+with a 100K-row dataset, and so does Google Sheets.
+
+![](./img/aggrid-vs-gsheets.gif)
+
+In week 9 we started work on an API that will support storing collections as multiple Automerge
+documents: One per item, plus one for an index. This will have the same consistency guarantees as a
+single document, but will increase the framework's capacity by a couple orders of magnitude.
+
+[ag-grid]: https://www.ag-grid.com
+
+## Week 10 goals
+
+> **August 12** Herb, Brent
+
+- [ ] Finish Collections API
+
+See also: http://github.com/DevResults/cevitxe/projects/1
+
+## Week 9
+
+> **August 5** Herb, Diego (75%)
+
+- [x] Started work to support collections of Automerge docs
+- [x] Created some [stress tests] for Automerge to measure performance with larger datasets.
+- [x] Paired with Automerge author Martin Kleppmann to fix a bug (see [5ca49f]) that was causing
+      inserts to fail for datasets above a certain size
+- [x] Added integration tests to the grid using Cypress.
+
+  ![](./img/grid-cypress.gif)
+
+[5ca49f]: https://github.com/automerge/automerge/commit/5ca49f6b99f15709959103fa3cae6789b8945ebf
+[stress tests]: https://github.com/herbcaudill/automerge-benchmark
+
+## Week 8
+
+> **July 29** Herb, Diego (45%)
+
+- [x] Smooth out grid UI (multiple selections, deleting rows, enter/tab behavior, etc.)
+- [x] Moved the documentId persistence to the URL (instead of local storage); toolbar just uses
+      garden-variety hyperlinks to switch to a new documentId.
+- [x] Set up deployment of the grid example and the signal server to Heroku and tested it over the
+      public internet. It works! 😮  
+       https://cevitxe-example-grid.herokuapp.com  
+       https://cevitxe-signal-server.herokuapp.com
+
+## Week 7
+
+> **July 22** Herb, Diego (60%)
+
+- [x] Show-and-tell
+- [x] More test coverage for connections etc.
+
+![](https://github.com/HerbCaudill/cevitxe/raw/master/images/demo.gif)
+
+## Week 6
+
+> **July 15** Herb, Diego (60%)
+
+- [x] Use friendly document IDs (e.g. `zealous-meerkat`, `divine-obsidian`, etc.)
+- [x] Add document ID selection to toolbar
+- [x] Got rid of `signal-hub` and `webrtc-swarm`. Took [discovery-cloud-server] and
+      [discovery-cloud-client] as a starting point and built our own [signal-server] and
+      [signal-client]. So all communication now takes place via web socket connections piped through
+      the signal server.
+
+![](./img/signal-server.png)
+
+[signal-server]: http://github.com/DevResults/cevitxe/tree/master/packages/signal-server
+[signal-client]: http://github.com/DevResults/cevitxe/tree/master/packages/signal-client
+
+#### Notes
+
+- [ ] The swarm idea is still good, and eventually we'll want to steal that functionality from one
+      of the DAT project implementations and add it to `signal-server`; that way if a large number
+      of people want to connect to a single document, you don't have to create C(2, N) two-way
+      connections; you can just have each peer connect to a few "nearby" peers, and relay any
+      changes across the swarm.
+
+## Week 5
+
+> **July 8** Herb (20%)
+
+- [x] Write readme for Cevitxe, targeted at a developer using the framework, explaining the thinking
+      behind it and how to use it
 - [x] Create shared toolbar component
 
-### Week 4
+## Week 4
 
-#### July 1-5; Herb, Brent 60%
+> **July 1** Herb, Brent (60%)
 
 - [x] Got createStore/joinStore/connections under test
 - [x] Added chat sample to examples
 - [x] Created Cevitxe class, merged in createStore/joinSTore
 
-| `yarn start:grid`                                                                               | `yarn start:todo`                                                                                | `yarn start:chat`                                                                               |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| A simple table editor                                                                           | An implementation of TodoMVC                                                                     | A chat channel                                                                                  |
-| <img src='https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.grid.png' width=600/> | <img src='https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.todo.png'  width=600/> | <img src='https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.grid.png' width=600/> |
+| `yarn start:grid`    | `yarn start:todo`            | `yarn start:chat` |
+| -------------------- | ---------------------------- | ----------------- |
+| A simple table edito | An implementation of TodoMVC | A chat channel    |
+| ![][grid-image]      | ![][todo-image]              | ![][chat-image]   |
 
-### Week 3
+[grid-image]: https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.grid.png
+[todo-image]: https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.todo.png
+[chat-image]: https://github.com/HerbCaudill/cevitxe/raw/master/images/screen.grid.png
 
-#### Jun 24-29; Herb, Brent
+## Week 3
+
+> **June 24** Herb, Brent (100%)
 
 - [x] Got persistence working again using Hypercore
 - [x] Added original grid demo as an example to Cevitxe
@@ -93,16 +206,17 @@ To do:
       mocking signalhub since it's the only thing that makes network calls. But those two mocks are
       coupled because the mock signalhub isn't exposing peers the same way as the real one.
 - [x] Would prefer to have a networking stack that isn't reliant on webrtc, something along the
-      lines of discovery-cloud-server + discovery-cloud+client, but with webrtc as the default &
+      lines of [discovery-cloud-server] + [discovery-cloud-client], but with webrtc as the default &
       falling back on piped websockets as an alternative
-  - https://github.com/orionz/discovery-cloud-server
-  - https://github.com/inkandswitch/discovery-cloud-client
 - [x] Revisit the way discovery keys are managed & where they come from - they don't need to be
       Hypercore crypto keys, just need to be unique strings
 
-### Week 2
+  [discovery-cloud-server]: https://github.com/orionz/discovery-cloud-server
+  [discovery-cloud-client]: https://github.com/inkandswitch/discovery-cloud-client
 
-#### Jun 17-22; Herb, Brent
+## Week 2
+
+> **June 17** Herb, Brent (100%)
 
 - [x] Started work on adapting Cevitxe to use Automerge.Connection
 - [x] Refactored Automerge.Connection & fixed a bug that was keeping it from working in our scenario
@@ -114,9 +228,9 @@ To do:
 - [x] Set up tests & mocking framework to improve iteration time (rather than testing each time in
       the browser)
 
-### Week 1 (kickoff)
+## Week 1 (kickoff)
 
-#### June 10-15; Herb, Brent, Diego
+> **June 10** Herb, Brent, Diego (100%)
 
 - [x] Built chat example using hypercore
 - [x] Built grid example using ag-grid
