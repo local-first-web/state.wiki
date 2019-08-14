@@ -91,6 +91,16 @@ single document, but will increase the framework's capacity by a couple orders o
 
 See also: http://github.com/DevResults/cevitxe/projects/1
 
+#### Observations  
+
+- Automerge does not support primitive types as the basis for a document. This means that anything that will be stored will need a container object. While perhaps not initially intuitive, this is how all document storage systems work.  
+e.g. You can't have just a number or string as a "record" in cevitxe, it would have to be an object with a property for that value. 
+
+#### Completed tasks
+
+- Grid: Show some UI while loading from local storage [PR 20](https://github.com/DevResults/cevitxe/pull/20)
+- Grid: Show progress while generating data [PR 22](https://github.com/DevResults/cevitxe/pull/22)
+
 ## Week 9
 
 > **August 5** Herb, Diego (75%)
