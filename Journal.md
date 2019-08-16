@@ -1,4 +1,4 @@
-> 📆 Last updated **August 9** (week 9 of 16)
+> 📆 Last updated **August 16** (week 10 of 16)
 
 ## Overview
 
