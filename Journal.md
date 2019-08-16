@@ -91,10 +91,19 @@ single document, but will increase the framework's capacity by a couple orders o
 
 See also: http://github.com/DevResults/cevitxe/projects/1
 
+We continued the work of changing Cevitxe to use a `DocSet` instead of a single `Doc` for the application state. We found it a bit tedious to manage the Cevitxe store state as a `DocSet` and the redux store state as a plain object so we decided to try making the redux store use the same `DocSet`. This conversion eventually was proven to be unfruitful. We found ourselves in a situation where our adapted redux reducer could either A) alter the redux state directly (this violates the redux rule that the state should be immutable) which allows peer-to-peer functionality but prevents the middleware from being able to detect state changes. Or B) have our adapted reducer modify a clone of the redux state (what redux expects) which causes new a `DocSet` to be created that breaks peer-to-peer communication. We're now working out a plan to more forward with `DocSet` support while keeping the redux state as a plain object.
+  
+While the `DocSet` redux state experiment didn't work out we did have other wins:
+
+- [X] Feed supports reading/writing changes to multiple documents in a `DocSet`
+- [X] Created some helper methods for working with `DocSet`
+
+
+
 #### Observations  
 
-- Automerge does not support primitive types as the basis for a document. This means that anything that will be stored will need a container object. While perhaps not initially intuitive, this is how all document storage systems work.  
-e.g. You can't have just a number or string as a "record" in cevitxe, it would have to be an object with a property for that value. 
+- Automerge only supports objects as the basis for a document. This means that anything that will be stored will need a container object. While perhaps not initially intuitive this is how all document storage systems work.
+e.g. You can't have just a number, string, or array as a "record" in cevitxe, it would have to be an object with a property for that value. 
 
 #### Completed tasks
 
