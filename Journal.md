@@ -1,4 +1,4 @@
-> 📆 Last updated **August 16** (week 10 of 16)
+> 📆 Last updated **August 23** (week 11 of 16)
 
 ## Overview
 
@@ -87,19 +87,22 @@ single document, but will increase the framework's capacity by a couple orders o
 
 > **August 19** Herb, Brent
 
-#### Goals
+We finished the work on multi-document application state. Grids now load nearly twice as fast from storage as before - much better, but not as much as an improvement as we hoped. We'll post statistics shortly. 
 
-- [ ] Finish collections API
-- [ ] Get collections working in the grid
+There's still work to be done before performance is acceptable. Next week we'll be looking into running Automerge in a separate background worker process, so that the UI isn't blocked and the user doesn't have to wait for a document to be fully loaded into memory before being able to work with it.
 
 See also: http://github.com/DevResults/cevitxe/projects/1
 
 #### Completed
 
-- [x] Rolled back the experiment with exposing a `DocSet` directly as the Redux state; we're back to
-      exposing a single plain object, which requires keeping the two in sync
-- [x] Submitted a PR to Automerge adding a `RemoveDoc` method to `DocSet`
-- [x] Implemented document deletion
+- [x] Finish collections API
+   - [x] Rolled back the experiment with exposing a `DocSet` directly as the Redux state; we're back to
+         exposing a single plain object, which requires keeping the two in sync
+   - [x] Submitted a PR to Automerge adding a `RemoveDoc` method to `DocSet`
+   - [x] Implemented document deletion
+
+- [x] Get collections working in the grid
+
 
 ## Week 10
 
