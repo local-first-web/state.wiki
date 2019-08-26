@@ -77,32 +77,75 @@ with a 100K-row dataset, and so does Google Sheets.
 
 ![](./img/aggrid-vs-gsheets.gif)
 
-In week 9 we started work on an API that will support storing collections as multiple Automerge
-documents: One per item, plus one for an index. This will have the same consistency guarantees as a
-single document, but will increase the framework's capacity by a couple orders of magnitude.
-
 [ag-grid]: https://www.ag-grid.com
+
+## Week 12
+
+> **August 26** Herb, Brent (50%)
+
+#### Goals
+
+- [ ] Run Cevitxe in a separate web worker process
 
 ## Week 11
 
-> **August 19** Herb, Brent
-
-We finished the work on multi-document application state. Grids now load nearly twice as fast from storage as before - much better, but not as much as an improvement as we hoped. We'll post statistics shortly. 
-
-There's still work to be done before performance is acceptable. Next week we'll be looking into running Automerge in a separate background worker process, so that the UI isn't blocked and the user doesn't have to wait for a document to be fully loaded into memory before being able to work with it.
-
-See also: http://github.com/DevResults/cevitxe/projects/1
+> **August 19** Herb, Brent (90%)
 
 #### Completed
 
 - [x] Finish collections API
-   - [x] Rolled back the experiment with exposing a `DocSet` directly as the Redux state; we're back to
-         exposing a single plain object, which requires keeping the two in sync
-   - [x] Submitted a PR to Automerge adding a `RemoveDoc` method to `DocSet`
-   - [x] Implemented document deletion
-
 - [x] Get collections working in the grid
+- [x] Benchmark performance improvements
 
+See also: http://github.com/DevResults/cevitxe/projects/1
+
+We finished the work on multi-document application state. Grids now load from storage and sync with
+peers nearly twice as fast as before. (For raw data, see [Cevitxe performance, week 9 vs 11]).
+
+<img src='img/performance-week-9-vs-11.png' width=500>
+
+(Populating state with random data is actually slower now, but this is an artificial task that's not
+representative of real-world use, so we're OK with that.)
+
+This is an improvement, but there's still work to be done.
+
+There are two metrics that we're focused on:
+
+1.  **Time to interactivity:** The time from when a user initiates a task (e.g. syncing with a peer
+    or loading from storage) until they can see at least some of the data and the UI is responsive.
+    (This is the time measured above.) Right now, the user is blocked until all documents are fully
+    loaded into memory. For 20K rows, that's currently about 12 seconds when the UI is frozen and
+    unresponsive.
+
+    - Next week we'll be looking into running much of Cevitxe's functionality in a separate
+      background worker process, so that the UI isn't blocked and the user doesn't have to wait for
+      a document to be fully loaded into memory before being able to work with it.
+
+      Google Sheets, for example, does this well: When loading a [100K dataset], within one or two
+      seconds the user can see the first screenful of data, select cells, and make edits. It takes
+      another minute or so for the document to be fully loaded, as indicated by a `Working` alert
+      and a progress bar.
+
+      ![](img/gsheets-background.gif)
+
+2)  **Maximum in-memory dataset:** Right now, the browser (with a maximum heap of 2GB) runs out of
+    memory trying to load 30K rows (9 MB) of data.
+
+    - Part of this is due to [known inefficiencies in Automerge's memory usage]. An overhaul of
+      Automerge's internal data structures is currently in progress, specifically to resolve this
+      problem. It remains to be seen how much of an improvement this provides.
+    - There are almost certainly ways that we can optimize memory usage in our own code.
+
+    Regardless of how efficiently Cevitxe and Automerge use memory, there will always be a hard
+    limit, imposed by the browser, on how much data can be loaded into memory. An Electron app will
+    have more leeway to access available system resources, so that would be the recommendation for
+    users with larger datasets.
+
+[cevitxe performance, week 9 vs 11]:
+  http://docs.google.com/spreadsheets/d/1Bqnq5omkzPSRxo-Cm13z0ax3ya_ps4wG8h7AQZOBdc4/edit#gid=1551113663
+[known inefficiencies in automerge's memory usage]: http://github.com/automerge/automerge/issues/89
+[100k dataset]:
+  https://docs.google.com/spreadsheets/d/1cTZ8AaKyZnwb1ny9sVayFB1vve7q3RZBT_7x7Kf1hDY/edit#gid=1225385356
 
 ## Week 10
 
