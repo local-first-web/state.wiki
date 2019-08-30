@@ -81,11 +81,15 @@ with a 100K-row dataset, and so does Google Sheets.
 
 ## Week 12
 
-> **August 26** Herb, Brent (50%)
+> **August 26** Herb, Brent (20%)
 
 #### Goals
 
 - [ ] Run Cevitxe in a separate web worker process
+
+#### Completed
+
+- [x] Electron and web worker research
 
 ## Week 11
 
