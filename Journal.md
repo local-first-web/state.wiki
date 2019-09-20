@@ -1,4 +1,4 @@
-> 📆 Last updated **August 23** (week 11 of 16)
+> 📆 Last updated **Sept 20** 
 
 ## Overview
 
@@ -42,10 +42,10 @@ any two given clients. For now, we'll stick with piped WebSockets, since it's a 
 technology and it's working well for us. In the future, we can add true peer-to-peer support as an
 optimization for client pairs that support it.
 
-⁴ This is the [grid example app]. So far we've been able to load a 10,000-row dataset with 10
-columns with decent performance. Our current objective (see [Week 10 goals](#Week-10-goals) below)
-is to get it working with a similar dataset with 100,000 rows, which is the order of magnitude that
-Excel and Google Sheets are able to handle without choking.
+⁴ This is the [grid example app]. So far we've been able to load a 50,000-row dataset with 10
+columns with decent performance. Our current objective is to get it working with a similar dataset
+with 100,000 rows, which is the order of magnitude that Excel and Google Sheets are able to handle
+without choking.
 
 ![](./img/grid-20190809.gif)
 
@@ -79,13 +79,42 @@ with a 100K-row dataset, and so does Google Sheets.
 
 [ag-grid]: https://www.ag-grid.com
 
+
+
+
+
+
+## Week 16
+
+> **September 23** Herb, Diego 
+
+#### Goals
+
+- [ ] Run all state management (updates, selections, network sync, storage, etc) in a separate web
+  worker process
+- [ ] Store a snapshot of current state, so that we can give control to the user without waiting for
+  the document's entire history to be loaded
+- [ ] Implement lazy instantiation of individual documents, so that we're not constrained by browser
+  memory
+
+## Week 15
+
+> **September 16** Herb, Diego (75%)
+
+- [x] Web worker proof of concept: grid sample data generation runs in background
+- [x] Redesigned internal storage of collections so that an index is no longer required; in theory,
+  this means that we no longer have to load the entire dataset into memory at once 
+- [x] Refactoring, documentation, other internal polish
+
+We're now able to load a 50K-row dataset into memory with decent performance. The next step is to
+get to a point where we don't need to load everything into memory, but can instantiate individual
+documents lazily just when they need to be displayed or altered. 
+
+
 ## Week 12
 
 > **August 26** Herb, Brent (20%)
 
-#### Goals
-
-- [ ] Run Cevitxe in a separate web worker process
 
 #### Completed
 
