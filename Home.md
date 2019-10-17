@@ -2,9 +2,11 @@
 
 # Wiki
 
-- [[Journal]]
+[[Journal]]
 
-## See also: 
 -  [Project: Proof of concept 1](http://github.com/HerbCaudill/cevitxe/projects/1) 
-- [Offline data framework specification](http://github.com/DevResults/factbook/blob/master/specs/offline.md)
 
+#### Specifications
+
+- [Offline data framework specification](http://github.com/DevResults/factbook/blob/master/specs/offline.md)
+- [[Serverless security specification]]
