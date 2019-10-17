@@ -9,4 +9,3 @@
 #### Specifications
 
 - [Offline data framework specification](http://github.com/DevResults/factbook/blob/master/specs/offline.md)
-- [[Serverless security specification]]
